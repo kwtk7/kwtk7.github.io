@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>きくのすけ | Illustrator &amp; Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette: Night / Heath / Italy Ochre / Oil / Willow Grove */
+    --night:#08080A; --heath:#59150E; --ochre:#BB7935; --oil:#261B15; --willow:#6A7568;
+    --bg:var(--night); --bg2:var(--oil);
+    --ink:#F3E7D3; --muted:#AEB5A6;
+    --accent:#D99A52; --line:rgba(106,117,104,.38);
+    --card:var(--oil);
+  }
+  *{box-sizing:border-box}
+  html{font-size:87.5%;scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New",sans-serif; line-height:1.9;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .latin{font-family:"Oswald",sans-serif; letter-spacing:.18em; font-weight:500}
+  h1,h2,h3{font-family:"Shippori Mincho",serif; line-height:1.4; margin:0}
+
+  /* chic frame ornament: fine double lines with small diamonds */
+  .ornament{height:20px;line-height:0}
+  .ornament svg{display:block;width:100%;height:20px}
+
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(8,8,10,.9); backdrop-filter:blur(10px);
+  }
+  .nav{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:10px;min-height:36px}
+  .brand .moon{color:var(--ochre);font-size:1.2rem}
+  .brand small{display:block;font-family:"Oswald",sans-serif;font-weight:400;font-size:.66rem;letter-spacing:.28em;color:var(--muted);line-height:1.2}
+  nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{text-decoration:none;font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.14em;font-size:.95rem;color:var(--muted);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px}
+  nav a:hover{color:var(--ink);background:rgba(89,21,14,.55)}
+
+  /* hero — artwork shown whole, on the Night base */
+  .hero{background:linear-gradient(180deg,var(--night),var(--oil) 130%);color:var(--ink)}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:48px 20px;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;min-height:calc(100svh - 72px)}
+  .hero-art{margin:0}
+  .hero-art img{width:min(560px,46vw,calc((100svh - 180px)*0.676));height:auto;object-fit:contain;border:1px solid rgba(106,117,104,.55);box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 6px rgba(89,21,14,.35)}
+  .hero .latin{color:var(--accent);font-size:clamp(.95rem,2.1vw,1.2rem);margin:0 0 6px}
+  .hero h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:500;letter-spacing:.14em}
+  .hero p.lead{margin:10px 0 16px;font-size:clamp(1rem,2.3vw,1.2rem);color:#D8CDB8}
+
+  /* SNS / contact links — text only */
+  .sns{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:2px 30px}
+  .sns li{display:flex;align-items:center}
+  .sns li+li::before{content:"";width:5px;height:5px;flex:0 0 auto;margin-right:30px;background:rgba(187,121,53,.75);transform:rotate(45deg)}
+  .sns a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;font-family:"Oswald",sans-serif;font-weight:500;font-size:1rem;letter-spacing:.16em;line-height:1.35;color:var(--ink);text-decoration:none}
+  .sns a::after{content:"";position:absolute;left:2px;right:2px;bottom:7px;height:1px;background:var(--ochre);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .sns a:hover,.sns a:focus-visible{color:var(--accent)}
+  .sns a:hover::after,.sns a:focus-visible::after{transform:scaleX(1)}
+  .sns a:focus-visible,footer a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .contact-sns{justify-content:center}
+  .contact-sns a{font-size:1.05rem}
+  .footer-sns{margin:12px 0 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px}
+  .footer-sns a{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.16em;text-decoration:none;color:var(--muted);padding:6px 2px}
+  .footer-sns a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--ochre)}
+
+  main{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0 8px}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-family:"Oswald",sans-serif;font-weight:500;color:var(--accent);font-size:clamp(1.6rem,4vw,2.1rem);letter-spacing:.22em;text-indent:.22em;text-align:center}
+  .spiral{width:44px;height:22px;margin:14px auto 0;color:var(--willow)}
+  .sec-head p{color:var(--muted);margin:12px auto 0;max-width:34em;font-size:.95rem}
+
+  /* works — Instagram feed grid */
+  .ig-link{display:inline-flex;align-items:center;gap:9px;margin-top:18px;text-decoration:none;border:1px dashed rgba(106,117,104,.7);border-radius:999px;min-height:44px;padding:9px 20px;font-size:.92rem;background:rgba(38,27,21,.72)}
+  .ig-link svg{width:18px;height:18px;flex:0 0 auto}
+  .ig-link:hover{border-color:var(--accent);background:rgba(89,21,14,.55)}
+  .ig-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+  .ig-grid figure{margin:0}
+  .ig-tile{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .ig-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+  .ig-tile.reel img{object-position:50% 16%}
+  .ig-tile:hover img,.ig-tile:focus-visible img{transform:scale(1.04)}
+  .ig-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .ig-badge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(8,8,10,.78);color:var(--ink);font-size:.7rem;letter-spacing:.08em;line-height:1;padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+  .ig-badge svg{width:11px;height:11px}
+  .ig-open{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(8,8,10,.88));color:var(--ink);font-size:.8rem;text-align:center;opacity:0;transition:opacity .3s ease}
+  .ig-tile:hover .ig-open,.ig-tile:focus-visible .ig-open{opacity:1}
+  .ig-grid figcaption{padding:8px 4px 0;text-align:center}
+  .ig-grid figcaption time{color:var(--muted);font-size:.74rem;white-space:nowrap;letter-spacing:.06em}
+
+  /* about */
+  .about{max-width:680px;margin:0 auto;text-align:center}
+  .about p{margin:0 0 1.2em;color:#E4D8C2}
+  .about .name{font-family:"Shippori Mincho",serif;font-size:1.5rem;letter-spacing:.2em;color:var(--ink)}
+  .about .role{font-family:"Oswald",sans-serif;font-weight:500;color:var(--accent);letter-spacing:.3em;font-size:.8rem;margin-top:2px}
+  .about .tools{color:var(--muted);font-size:.85rem;letter-spacing:.06em;margin-top:22px}
+  .about .tools strong{font-family:"Oswald",sans-serif;color:var(--ink);font-weight:500;letter-spacing:.22em}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0;margin:0;list-style:none}
+  .services li{background:linear-gradient(180deg,var(--oil),rgba(89,21,14,.38));border:1px solid var(--line);border-radius:18px;padding:26px 24px;text-align:center}
+  .services .icon{font-size:1.7rem;color:var(--ochre);line-height:1}
+  .services h3{margin:12px 0 8px;font-size:1.08rem;letter-spacing:.08em}
+  .services p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.8}
+
+  /* contact */
+  .contact{text-align:center;padding-bottom:84px}
+  .contact-box{max-width:640px;margin:0 auto;border:1px dashed rgba(187,121,53,.55);border-radius:22px;padding:40px 28px;background:linear-gradient(180deg,var(--oil),rgba(89,21,14,.45))}
+  .contact-box p{color:#CFC4AE;margin:0 0 22px}
+
+  footer{text-align:center;padding:28px 20px 36px;color:var(--muted);font-size:.82rem}
+  footer .latin{color:var(--accent);font-size:1rem}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ig-tile img,.ig-open,.sns a::after{transition:none}
+  }
+  @media (max-width:760px){
+    .hero-inner{grid-template-columns:1fr;gap:30px;padding:28px 20px 44px;min-height:0}
+    .hero-art{order:-1}
+    .hero-art img{width:100%;height:auto;min-height:0}
+    .services{grid-template-columns:1fr}
+    .ig-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+    .ig-tile{border-radius:8px}
+    .ig-badge{top:6px;right:6px;padding:5px 7px}
+    .ig-badge .badge-label{display:none}
+    .ig-open{display:none}
+    .ig-grid figcaption{padding:5px 2px 2px}
+    .ig-grid figcaption time{font-size:.7rem}
+    section{padding-top:56px}
+    .brand small{display:none}
+    .brand{white-space:nowrap;flex-shrink:0}
+    .nav{flex-direction:column;align-items:flex-start;gap:2px;padding-bottom:6px}
+    nav{flex-wrap:nowrap;width:100%;justify-content:space-between}
+    nav a{padding:8px 4px;font-size:.92rem;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><span class="moon" aria-hidden="true">☾</span><span>きくのすけ<small>KIKUNOSUKE — ILLUSTRATOR &amp; DESIGNER</small></span></a>
+    <nav aria-label="ページ内メニュー">
+      <a href="#works">work</a>
+      <a href="#about">about</a>
+      <a href="#services">service</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+  <div class="ornament" aria-hidden="true"><svg focusable="false"><defs><pattern id="orn-top" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 4H64" stroke="#BB7935" stroke-opacity=".55"/><path d="M0 16H64" stroke="#6A7568" stroke-opacity=".5"/><circle cx="10" cy="10" r="1.1" fill="#6A7568"/><circle cx="54" cy="10" r="1.1" fill="#6A7568"/><path d="M32 4.5 37.5 10 32 15.5 26.5 10Z" fill="#08080A" stroke="#BB7935"/><circle cx="32" cy="10" r="1.3" fill="#BB7935"/></pattern></defs><rect width="100%" height="20" fill="url(#orn-top)"/></svg></div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="latin">Illustrator &amp; Designer</p>
+      <h1>きくのすけ</h1>
+      <p class="lead">動物や花、季節をモチーフに、ダークで可愛いキャラクターを描いています。LINEスタンプ・着せかえや、グッズ用イラストも制作しています。</p>
+      <ul class="sns hero-sns" aria-label="SNSと連絡先">
+        <li><a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer"><span>x</span></a></li>
+        <li><a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a></li>
+        <li><a href="mailto:hagisiri7@gmail.com"><span>mail</span></a></li>
+      </ul>
+    </div>
+    <figure class="hero-art">
+      <img src="images/image-01.jpg" alt="弓を構える、馬の耳と脚を持つ少女のイラスト。赤茶とティールの衣装をまとい、右下に「2026」の文字が描かれている">
+    </figure>
+  </div>
+</div>
+
+<main>
+  <section id="works">
+    <div class="sec-head">
+      <h2>work</h2>
+      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <p>Instagramの最新投稿です。タップすると元の投稿が開きます。</p>
+      <a class="ig-link" href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+    </div>
+    <ul class="ig-grid">
+      <li>
+        <figure>
+          <a class="ig-tile" href="https://www.instagram.com/p/DhdHfsnn9b1/" target="_blank" rel="noopener noreferrer" aria-label="「ケモ耳の子」（複数枚投稿）をInstagramで見る">
+            <img src="images/image-02.jpg" alt="茶色い獣耳としっぽを持つ子のキャラクター設定画。狼の横顔や全身、顔のアップが並んでいる" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-12-27">2026.12.27</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile" href="https://www.instagram.com/p/DhU3KFON6iy/" target="_blank" rel="noopener noreferrer" aria-label="「クリスマスリースの女の子」をInstagramで見る">
+            <img src="images/image-03.jpg" alt="緑の髪に赤いリボンを付け、オーナメントの付いたクリスマスリースを抱える女の子のイラスト" loading="lazy">
+            
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-12-24">2026.12.24</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile reel" href="https://www.instagram.com/reel/DhU2U9TNWKm/" target="_blank" rel="noopener noreferrer" aria-label="「クリスマスリースの女の子（制作動画）」（リール）をInstagramで見る">
+            <img src="images/image-04.jpg" alt="緑の髪に赤いリボンを付け、クリスマスリースを抱える女の子のイラスト。制作リールのサムネイル" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-12-24">2026.12.24</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile" href="https://www.instagram.com/p/DgmzdWHkhs2/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（クリーム茶トラ）」（複数枚投稿）をInstagramで見る">
+            <img src="images/image-05.jpg" alt="クリーム茶トラの猫の写真と、猫耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-12-06">2026.12.06</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile" href="https://www.instagram.com/p/Dgj_g7OlFaO/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（タヌシャム）」（複数枚投稿）をInstagramで見る">
+            <img src="images/image-06.jpg" alt="シャム猫風の猫の写真と、白髪ケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-12-05">2026.12.05</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile" href="https://www.instagram.com/p/DgfP6FPE-Vz/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（ガチャシャム）」（複数枚投稿）をInstagramで見る">
+            <img src="images/image-07.jpg" alt="シャム猫風の猫の写真と、左右で色の分かれた髪のケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-12-03">2026.12.03</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile" href="https://www.instagram.com/p/DgFWwEcFLol/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（サビガチャ）」（複数枚投稿）をInstagramで見る">
+            <img src="images/image-08.jpg" alt="サビ猫の写真と、茶色いケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-11-23">2026.11.23</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile reel" href="https://www.instagram.com/reel/DgCBjRyNZRm/" target="_blank" rel="noopener noreferrer" aria-label="「いちごの女の子」（リール）をInstagramで見る">
+            <img src="images/image-09.jpg" alt="いちごの葉の飾りとピンクの髪、フリルのドレスを着た女の子のイラスト。制作リールのサムネイル" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-11-21">2026.11.21</time></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <a class="ig-tile reel" href="https://www.instagram.com/reel/DgAWZjUt1Pj/" target="_blank" rel="noopener noreferrer" aria-label="「お裁縫の女の子」（リール）をInstagramで見る">
+            <img src="images/image-10.jpg" alt="まち針や糸のモチーフと、茶色い編み込み髪の女の子のイラスト。制作リールのサムネイル" loading="lazy">
+            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
+            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+          </a>
+          <figcaption><time datetime="2026-11-21">2026.11.21</time></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <div class="sec-head">
+      <h2>about</h2>
+      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div class="about">
+      <p class="name">きくのすけ</p>
+      <p class="role">ILLUSTRATOR / DESIGNER</p>
+      <p>イラストレーター兼デザイナー。ケモ耳や動物モチーフの少女、季節の花と動物を組み合わせたイラストを、ダークだけど可愛い、ちょっと不思議な世界観で描いています。ハロウィンやクリスマス、干支など、季節のモチーフもよく描きます。</p>
+      <p>これまでに、LINE着せかえテーマやLINE・kakaoのアニメーションスタンプ（うさぎや犬種モチーフなど）の制作・販売、オリジナルキャラクターのSNS運用と、スマホケース・キーホルダー・トートバッグなどのグッズ展開をしてきました。</p>
+      <p class="tools"><strong>TOOLS</strong><br>CLIP STUDIO PAINT ／ Adobe Illustrator ／ Adobe Photoshop</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <h2>service</h2>
+      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <ul class="services">
+      <li>
+        <div class="icon" aria-hidden="true">✎</div>
+        <h3>キャラクターイラスト</h3>
+        <p>ケモ耳・動物モチーフの少女や、季節の花と動物のイラスト。ハロウィン・クリスマス・干支などの季節ものや、SNS用イラストにも。</p>
+      </li>
+      <li>
+        <div class="icon" aria-hidden="true">☾</div>
+        <h3>LINEスタンプ・着せかえ</h3>
+        <p>LINEアニメーションスタンプや着せかえテーマ、kakaoアニメーションスタンプの制作。うさぎや犬種など、動物モチーフも得意です。</p>
+      </li>
+      <li>
+        <div class="icon" aria-hidden="true">✦</div>
+        <h3>グッズ・ロゴデザイン</h3>
+        <p>スマホケース、キーホルダー、トートバッグなどのグッズ用イラストと、Adobe Illustratorによるロゴ・キャラクターのベクター制作。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="sec-head">
+      <h2>contact</h2>
+      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div class="contact-box">
+      <p>イラストやデザインのご依頼・ご相談は、お気軽にどうぞ。<br>内容やスケジュールが決まっていなくても大丈夫です。</p>
+      <ul class="sns contact-sns" aria-label="お問い合わせ先とSNS">
+        <li><a href="mailto:hagisiri7@gmail.com"><span>mail</span></a></li>
+        <li><a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer"><span>x</span></a></li>
+        <li><a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="ornament" aria-hidden="true"><svg focusable="false"><defs><pattern id="orn-bottom" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 4H64" stroke="#BB7935" stroke-opacity=".55"/><path d="M0 16H64" stroke="#6A7568" stroke-opacity=".5"/><circle cx="10" cy="10" r="1.1" fill="#6A7568"/><circle cx="54" cy="10" r="1.1" fill="#6A7568"/><path d="M32 4.5 37.5 10 32 15.5 26.5 10Z" fill="#08080A" stroke="#BB7935"/><circle cx="32" cy="10" r="1.3" fill="#BB7935"/></pattern></defs><rect width="100%" height="20" fill="url(#orn-bottom)"/></svg></div>
+<footer>
+  <div class="latin">Kikunosuke</div>
+  <div class="footer-sns" role="navigation" aria-label="SNSと連絡先">
+    <a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer">x</a>
+    <a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="mailto:hagisiri7@gmail.com">mail</a>
+  </div>
+  <div>© きくのすけ — Illustrator &amp; Designer</div>
+</footer>
+
+
+</body>
+</html>
