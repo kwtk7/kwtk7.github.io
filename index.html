@@ -17,7 +17,7 @@
        trial: YOUR MOM black is the base (page background),
        HEY YAAAAA orange is the accent (headings, current-page
        nav, underlines, hovers). SALT FIX stays as a quiet
-       secondary accent (icon fills, card borders, labels on
+       secondary accent (card borders, labels on
        beige cards; brightened where it sits on black, since
        SALT FIX itself is only ~2.3:1 there). Body text on the
        black background is HALF PIPE beige; cards stay a HALF
@@ -25,7 +25,7 @@
     --hey:#F36509; --hey-light:#FF7A1F; --mom:#201D1C;
     --dirt:#6C584C; --dirt-deep:#54433A; --half:#CFC3B6;
     --half-light:#E8E0D5;
-    --salt:#015D67; --salt-bright:#5BBCC4; --salt-deep:#014E57;
+    --salt:#015D67; --salt-bright:#5BBCC4; --salt-deep:#014E57; --salt-dark:#013F47;
     --bg:var(--mom);
     --ink:var(--half-light); --ink-soft:var(--half); --muted:#D8CFC2;
     --accent:var(--hey); --accent-ink:var(--hey);
@@ -35,6 +35,14 @@
     --card-ink:var(--mom);
     --card-ink-soft:#3A332F;
     --safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    /* width of the home name lockup; redefined per breakpoint
+       on body so the fixed icon rail can sit above it */
+    --lockup-w:min(29vw,430px);
+    /* bright beige for the top-right nav links */
+    --beige-bright:#F5EFE3;
+    /* home background: solid beige (the mid tone of the
+       earlier grey-beige ground), no gradient */
+    --home-bg:#A8A39C;
   }
   *{box-sizing:border-box}
   html{font-size:87.5%}
@@ -42,7 +50,8 @@
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Zen Kaku Gothic New",sans-serif; line-height:1.9;
   }
-  body[data-page="home"]{overflow:hidden}
+  body[data-page="home"]{overflow:hidden;background:var(--home-bg)}
+  body[data-page="home"] :focus-visible{outline-color:var(--salt-deep)}
   a{color:inherit}
   img{display:block;max-width:100%}
   .latin{font-family:"Oswald",sans-serif; letter-spacing:.18em; font-weight:500}
@@ -58,16 +67,17 @@
   .brand{
     position:fixed; top:0; left:0; z-index:30;
     display:flex; align-items:center; gap:9px;
-    padding:16px 20px; min-height:44px;
+    padding:10px 20px; min-height:44px; line-height:1.25;
     text-decoration:none; font-size:1rem; letter-spacing:.14em;
     color:var(--ink);
   }
   .brand .moon{color:var(--accent-ink);font-size:1.25rem;line-height:1}
   .brand small{display:block;font-family:"Oswald",sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.3em;color:var(--accent-ink);line-height:1.3}
-  /* on home the brand/nav sit on the artwork: beige text with a
-     black shadow, brightened orange for the accent parts */
-  body[data-page="home"] .brand{color:var(--half-light);text-shadow:0 1px 10px rgba(32,29,28,.85),0 0 2px rgba(32,29,28,.9)}
-  body[data-page="home"] .brand .moon,body[data-page="home"] .brand small{color:var(--hey-light)}
+  /* on home's solid beige ground the brand turns dark,
+     with the moon and latin line in deep SALT FIX blue */
+  body[data-page="home"] .brand{color:var(--mom)}
+  body[data-page="home"] .brand .moon,
+  body[data-page="home"] .brand small{color:var(--salt-deep)}
 
   /* ---------- fixed nav (top-right) ---------- */
   .site-nav{
@@ -78,29 +88,44 @@
     position:relative; display:inline-flex; align-items:center; min-height:40px;
     padding:6px 4px; text-decoration:none;
     font-family:"Oswald",sans-serif; font-weight:500; font-size:1rem; letter-spacing:.14em;
-    color:var(--ink);
+    color:var(--beige-bright);
     transition:color .25s ease;
   }
   .site-nav a::after{
     content:""; position:absolute; left:4px; right:calc(4px + .14em); bottom:6px; height:2px;
-    background:var(--hey); transform:scaleX(0); transform-origin:left;
+    background:var(--salt-bright); transform:scaleX(0); transform-origin:left;
     transition:transform .25s ease;
   }
-  .site-nav a:hover{color:var(--accent-ink)}
+  .site-nav a:hover{color:var(--salt-bright)}
   .site-nav a:hover::after,.site-nav a:focus-visible::after,.site-nav a[aria-current="page"]::after{transform:scaleX(1)}
-  .site-nav a[aria-current="page"]{color:var(--accent-ink)}
+  .site-nav a[aria-current="page"]{color:var(--salt-bright)}
+  /* on home's solid beige ground the links stay bright
+     beige (with a soft shadow so they hold up on the
+     mid-tone ground), while the current page and hover
+     turn deep SALT FIX blue */
   body[data-page="home"] .site-nav a{
-    color:var(--half-light);
-    text-shadow:0 1px 10px rgba(32,29,28,.85),0 0 2px rgba(32,29,28,.9);
+    color:var(--beige-bright);
+    text-shadow:0 1px 3px rgba(32,29,28,.5);
   }
-  body[data-page="home"] .site-nav a::after{background:var(--hey-light)}
+  body[data-page="home"] .site-nav a::after{background:var(--salt-deep)}
   body[data-page="home"] .site-nav a:hover,
-  body[data-page="home"] .site-nav a[aria-current="page"]{color:var(--hey-light)}
+  body[data-page="home"] .site-nav a[aria-current="page"]{
+    color:var(--salt-deep);text-shadow:none;
+  }
+  /* orange rule directly under the nav, full width */
+  .nav-line{
+    position:fixed; top:60px; left:0; right:0; z-index:29;
+    height:8px; background:var(--hey); pointer-events:none;
+  }
 
-  /* ---------- fixed icon rail (bottom-left, icons only, home only) ---------- */
+  /* ---------- fixed icon rail (icons only, home only) ----------
+     On wide screens the rail sits on the right, above the
+     name; on phones it runs down the left edge, ending
+     just above the tail's height, and the name sits in
+     the upper-right. */
   .icon-rail{
-    position:fixed; left:18px; z-index:30;
-    bottom:calc(18px + var(--safe-bottom));
+    position:fixed; right:18px; z-index:30;
+    bottom:calc(32px + var(--lockup-w) * 0.40 + 16px + var(--safe-bottom));
     display:flex; flex-direction:column; gap:10px;
     list-style:none; margin:0; padding:0;
     transition:opacity .35s ease,visibility .35s ease;
@@ -111,43 +136,71 @@
   .icon-rail a{
     display:flex; align-items:center; justify-content:center;
     width:44px; height:44px; border-radius:50%;
-    background:var(--salt); border:1px solid rgba(207,195,182,.8);
+    background:transparent; border:2px solid var(--half-light);
     color:var(--half-light);
     transition:color .25s ease,border-color .25s ease,background .25s ease;
   }
   .icon-rail a:hover,.icon-rail a:focus-visible{
-    color:var(--hey); border-color:var(--half); background:var(--mom);
+    color:var(--mom); border-color:var(--half-light); background:var(--half-light);
   }
   .icon-rail svg{width:19px;height:19px}
 
-  /* ---------- home: full-screen artwork ---------- */
-  .page-home{position:relative;height:100svh;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#2A2523,var(--mom))}
-  .home-art{position:absolute;inset:0;margin:0}
-  .home-art img{
-    width:100%;height:100%;object-fit:cover;
-    /* wide screens: keep the face and bow in frame */
-    object-position:50% 20%;
+  /* ---------- home: transparent cutout on a solid beige
+     ground — no gradient, and no soft pool or blur
+     around the illustration. */
+  .page-home{
+    position:relative;height:100svh;height:100dvh;overflow:hidden;
+    background:var(--home-bg);
+    /* illustration width: capped by both the screen width
+       and the available height (1931/2782 ≈ 0.6941 for the
+       1931x2782 artwork), with room left for the nav and
+       orange rule above, so the whole illustration stays
+       inside the screen. */
+    --art-w:min(60vw,calc((100svh - 84px) * 0.6941));
   }
-  .home-shade{
-    position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(ellipse 75% 36% at 100% 100%,rgba(32,29,28,.88) 0%,rgba(32,29,28,0) 72%),
-      linear-gradient(180deg,rgba(32,29,28,.58) 0%,rgba(32,29,28,0) 22%),
-      linear-gradient(0deg,rgba(32,29,28,.78) 0%,rgba(32,29,28,0) 36%),
-      linear-gradient(90deg,rgba(32,29,28,.45) 0%,rgba(32,29,28,0) 26%);
+  /* the illustration sits toward the left with a small
+     margin, enlarged a little and turned a few degrees
+     counter-clockwise (per the reference mock), pivoting
+     near the lower body so the tail and the cut-off lower
+     body stay grounded on the bottom edge of the screen
+     (no safe-area lift) while the bow tip leans left and
+     the arrow tip stays just inside the right edge. */
+  .home-art{
+    position:absolute; margin:0;
+    left:3vw; bottom:0;
+    width:var(--art-w);
+    transform:rotate(-4deg);
+    transform-origin:28% 100%;
   }
+  .home-art img{width:100%;height:auto}
+  /* name lockup: "Illustrator & Designer" on one line and
+     the name share one block width (--lockup-w); each line
+     is a flex row of letters spread edge to edge, so the
+     latin line is exactly as wide as the name. Sizes are
+     in cqw (percent of the block width), so the whole
+     lockup scales as one piece at every breakpoint. Block
+     height is about 0.40 x its width. */
   .home-intro{
-    position:absolute; right:28px; z-index:2; text-align:right;
+    position:absolute; right:28px; z-index:2;
     bottom:calc(26px + var(--safe-bottom));
-    max-width:min(24em,72vw);
-    color:var(--half-light);
-    text-shadow:0 1px 10px rgba(32,29,28,.9),0 0 2px rgba(32,29,28,.95),0 0 24px rgba(32,29,28,.7);
+    width:var(--lockup-w);
+    container-type:inline-size;
+    color:var(--mom);
   }
-  .home-intro .latin{color:var(--hey-light);font-size:.92rem;margin:0 0 4px}
+  .home-intro .latin{
+    color:var(--salt-deep);font-weight:700;
+    font-size:1rem;font-size:9.6cqw;
+    line-height:1.25;letter-spacing:0;margin:0 0 2.5cqw;
+  }
+  .lock-line{display:flex;justify-content:space-between}
+  .lock-line>span{flex:none}
   .home-intro h1{
-    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
-    font-size:1.35rem;letter-spacing:.22em;margin:0;
+    display:flex;justify-content:space-between;
+    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;
+    font-size:1.7rem;font-size:19.2cqw;
+    line-height:1.25;letter-spacing:0;margin:0;
   }
+  .home-intro h1>span{flex:none}
 
   /* ---------- inner pages ---------- */
   .page-inner{
@@ -218,6 +271,27 @@
   }
   .goods-btn svg{width:18px;height:18px}
   .goods-btn:hover{color:var(--half-light);border-color:var(--salt);background:var(--salt)}
+  /* goods — product grid (SUZURI) */
+  .goods-design{
+    margin:56px 0 22px;text-align:center;
+    font-family:"Shippori Mincho",serif;font-weight:700;
+    font-size:1.25rem;letter-spacing:.18em;text-indent:.18em;color:var(--ink);
+  }
+  .goods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:0}
+  .goods-card{
+    display:block;height:100%;text-decoration:none;
+    background:var(--card-grad);color:var(--card-ink);
+    border:1px solid var(--line);border-radius:0;
+    box-shadow:var(--card-shadow);
+    padding:16px 16px 18px;text-align:center;
+    transition:border-color .25s ease;
+  }
+  .goods-card:hover,.goods-card:focus-visible{border-color:var(--salt-bright)}
+  .goods-card .goods-img{display:block;background:#fff;overflow:hidden}
+  .goods-card img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s ease}
+  .goods-card:hover img,.goods-card:focus-visible img{transform:scale(1.04)}
+  .goods-name{display:block;margin-top:14px;font-weight:700;font-size:.95rem;letter-spacing:.06em;line-height:1.6;color:var(--salt-deep)}
+  .goods-price{display:block;margin-top:2px;font-family:"Oswald",sans-serif;font-weight:500;font-size:1rem;letter-spacing:.1em;color:var(--card-ink)}
   /* contact card — same treatment as the about service cards */
   .contact-box{
     max-width:640px;margin:0 auto;text-align:center;
@@ -254,12 +328,14 @@
 
   @media (prefers-reduced-motion:reduce){
     .js .page.active{animation:none}
-    .ig-tile img,.ig-open,.site-nav a,.site-nav a::after,.icon-rail,.icon-rail a{transition:none}
+    .ig-tile img,.ig-open,.site-nav a,.site-nav a::after,.icon-rail,.icon-rail a,.goods-card,.goods-card img{transition:none}
   }
 
-  /* portrait screens: shift the crop so the face and bow stay in frame */
-  @media (max-aspect-ratio:3/4){
-    .home-art img{object-position:58% 50%}
+  /* wide (PC) screens: name bottom-right with the icon
+     rail above it */
+  @media (min-width:761px){
+    .home-intro{right:36px;bottom:calc(32px + var(--safe-bottom))}
+    .icon-rail{right:36px}
   }
 
   @media (max-width:760px){
@@ -268,10 +344,36 @@
     .site-nav{padding:10px 12px;gap:4px}
     .site-nav a{font-size:.88rem;letter-spacing:.08em;padding:6px 4px;min-height:40px}
     .site-nav a::after{left:4px;right:calc(4px + .08em)}
-    .icon-rail{left:12px;bottom:calc(14px + var(--safe-bottom));gap:8px}
+    .nav-line{top:54px}
+    /* Phones: the illustration is enlarged until the arrow
+       tip reaches the right edge of the screen. The tip sits
+       at ≈92% of the artwork's width; with the 3.5vw left
+       margin and the counter-clockwise turn (which pulls
+       the tip back to ≈85.4% of the width from the art's
+       left edge), a width of 113vw puts the tip exactly on
+       the right edge at any screen height. The tail still
+       clears the left edge, and the whole image is lowered
+       5px past the bottom edge.
+       --art-w-m lives on body so the fixed rail, which sits
+       outside .page-home, can align to the art. */
+    body{--art-w-m:113vw;--lockup-w:min(62vw,36svh)}
+    .page-home{--art-w:var(--art-w-m)}
+    .home-art{left:3.5vw;right:auto;bottom:-5px}
+    /* rail at the left edge, overlapping the hair a little,
+       lowered so its bottom icon sits just above the tail:
+       after the turn the tail's crest is ≈ width × 0.32
+       above the bottom edge, plus a small gap (less the
+       5px the image is lowered) */
+    .icon-rail{
+      left:10px;right:auto;top:auto;gap:8px;
+      bottom:calc(var(--art-w-m) * 0.32 + 3px);
+    }
     .icon-rail a{width:42px;height:42px}
-    .home-intro{right:16px;bottom:calc(18px + var(--safe-bottom));max-width:min(20em,68vw)}
-    .home-intro h1{font-size:1.15rem}
+    /* name lockup sits in the upper-right, just under the
+       orange rule, right edges of the latin line and the
+       name aligned near the screen's right edge. The latin
+       line spreads to the exact width of the name. */
+    .home-intro{top:76px;bottom:auto;right:18px}
     /* inner pages: symmetric padding so content sits centered
        (no icon rail to clear away from home) */
     .page-body{padding:96px 20px 80px}
@@ -287,7 +389,36 @@
     .ig-grid figcaption{padding:5px 2px 2px}
     .ig-grid figcaption time{font-size:.7rem}
     .simple-box,.contact-box{padding:36px 20px}
+    .goods-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .goods-card{padding:10px 10px 14px}
+    .goods-name{font-size:.84rem;margin-top:10px}
+    .goods-price{font-size:.92rem}
     .contact-link{font-size:1.02rem}
+  }
+
+  /* short landscape screens: illustration still grounded at
+     the bottom and toward the left, sized to fit the short
+     screen without being cut off; icons become a row above
+     the name on the right */
+  @media (max-height:500px){
+    body{--lockup-w:min(25vw,64svh,360px)}
+    .page-home{--art-w:min(60vw,calc((100svh - 84px) * 0.6941))}
+    .home-art{left:3vw;right:auto}
+    .home-intro{top:auto}
+    .icon-rail{
+      left:auto;right:24px;top:auto;
+      bottom:calc(20px + var(--lockup-w) * 0.40 + 12px + var(--safe-bottom));
+      flex-direction:row;gap:8px;
+    }
+    .icon-rail a{width:42px;height:42px}
+    .home-intro{right:24px;bottom:calc(20px + var(--safe-bottom))}
+  }
+
+  /* small short-landscape screens: no tall blank space, so
+     the lockup returns to the bottom-right at a width the
+     short screen can hold */
+  @media (max-width:760px) and (max-height:500px){
+    body{--lockup-w:min(54vw,72svh,340px)}
   }
 </style>
 </head>
@@ -305,6 +436,8 @@
   <a href="#goods" data-nav="goods">goods</a>
   <a href="#contact" data-nav="contact">contact</a>
 </nav>
+
+<div class="nav-line" aria-hidden="true"></div>
 
 <ul class="icon-rail" aria-label="SNSと連絡先">
   <li>
@@ -333,12 +466,11 @@
   <!-- ================= home ================= -->
   <section class="page page-home active" id="home" aria-label="home">
     <figure class="home-art">
-      <img src="images/image-01.jpg" alt="弓を構える、馬の耳と脚を持つ少女のイラスト。赤茶とティールの衣装をまとい、右下に「2026」の文字が描かれている">
+      <img src="images/image-01.png" alt="弓を引き絞る、馬の耳と脚を持つ少女のイラスト。赤茶とティールの衣装をまとい、渦巻く尻尾をなびかせている">
     </figure>
-    <div class="home-shade" aria-hidden="true"></div>
     <div class="home-intro">
-      <p class="latin">Illustrator &amp; Designer</p>
-      <h1>きくのすけ</h1>
+      <p class="latin" aria-label="Illustrator &amp; Designer"><span class="lock-line" aria-hidden="true"><span>I</span><span>l</span><span>l</span><span>u</span><span>s</span><span>t</span><span>r</span><span>a</span><span>t</span><span>o</span><span>r</span><span>&nbsp;</span><span>&amp;</span><span>&nbsp;</span><span>D</span><span>e</span><span>s</span><span>i</span><span>g</span><span>n</span><span>e</span><span>r</span></span></p>
+      <h1 aria-label="きくのすけ"><span aria-hidden="true">き</span><span aria-hidden="true">く</span><span aria-hidden="true">の</span><span aria-hidden="true">す</span><span aria-hidden="true">け</span></h1>
     </div>
   </section>
 
@@ -498,6 +630,73 @@
           <span>SUZURI</span>
         </a>
       </div>
+
+      <h3 class="goods-design">2027ひつじ年</h3>
+      <ul class="goods-grid">
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/sticker/m/white" target="_blank" rel="noopener noreferrer" aria-label="ステッカー（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-11.webp" alt="羊の角と白い髪の子が編み物をするイラストのステッカー" loading="lazy"></span>
+            <span class="goods-name">ステッカー</span>
+            <span class="goods-price">1,062円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/smartphone-case/iphone17/white" target="_blank" rel="noopener noreferrer" aria-label="スマホケース（iPhone）（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-12.webp" alt="羊の角と白い髪の子が編み物をするイラストのiPhone用スマホケース" loading="lazy"></span>
+            <span class="goods-name">スマホケース（iPhone）</span>
+            <span class="goods-price">3,465円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/hoodie/s/charcoal" target="_blank" rel="noopener noreferrer" aria-label="パーカー（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-13.webp" alt="羊の角と白い髪の子が編み物をするイラストがプリントされたチャコールのパーカー" loading="lazy"></span>
+            <span class="goods-name">パーカー</span>
+            <span class="goods-price">5,971円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/long-sleeve-t-shirt/s/mixgray" target="_blank" rel="noopener noreferrer" aria-label="ロングスリーブTシャツ（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-14.webp" alt="羊の角と白い髪の子が編み物をするイラストがプリントされたミックスグレーのロングスリーブTシャツ" loading="lazy"></span>
+            <span class="goods-name">ロングスリーブTシャツ</span>
+            <span class="goods-price">4,614円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/acrylic-stand/50mm/clear" target="_blank" rel="noopener noreferrer" aria-label="アクリルスタンド（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-15.webp" alt="羊の角と白い髪の子が編み物をするイラストのアクリルスタンド" loading="lazy"></span>
+            <span class="goods-name">アクリルスタンド</span>
+            <span class="goods-price">2,426円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/acrylic-keychain/50x50mm/clear" target="_blank" rel="noopener noreferrer" aria-label="アクリルキーホルダー（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-16.webp" alt="羊の角と白い髪の子が編み物をするイラストのアクリルキーホルダー" loading="lazy"></span>
+            <span class="goods-name">アクリルキーホルダー</span>
+            <span class="goods-price">1,784円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/android-smartphone-case/pixel8/white" target="_blank" rel="noopener noreferrer" aria-label="スマホケース（Android）（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-17.webp" alt="羊の角と白い髪の子が編み物をするイラストのAndroid用スマホケース" loading="lazy"></span>
+            <span class="goods-name">スマホケース（Android）</span>
+            <span class="goods-price">3,245円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/tradeworks-pouch-pocketable-tote-m-for-shop" target="_blank" rel="noopener noreferrer" aria-label="ポーチ付 ポケッタブルトート(M)（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-18.webp" alt="羊の角と白い髪の子が編み物をするイラストがプリントされたネイビーのポーチ付ポケッタブルトート" loading="lazy"></span>
+            <span class="goods-name">ポーチ付 ポケッタブルトート(M)</span>
+            <span class="goods-price">2,657円</span>
+          </a>
+        </li>
+        <li>
+          <a class="goods-card" href="https://suzuri.jp/kiku_no_suke/22060458/tradeworks-daily-use-notebook-for-shop/free/gray" target="_blank" rel="noopener noreferrer" aria-label="デイリーユースノート（2027ひつじ年）をSUZURIで見る">
+            <span class="goods-img"><img src="images/image-19.webp" alt="羊の角と白い髪の子が編み物をするイラストがプリントされたグレーのリングノート" loading="lazy"></span>
+            <span class="goods-name">デイリーユースノート</span>
+            <span class="goods-price">1,906円</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
