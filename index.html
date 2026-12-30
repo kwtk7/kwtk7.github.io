@@ -8,125 +8,276 @@
 <title>きくのすけ | Illustrator &amp; Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    /* palette: Night / Heath / Italy Ochre / Oil / Willow Grove */
-    --night:#08080A; --heath:#59150E; --ochre:#BB7935; --oil:#261B15; --willow:#6A7568;
-    --bg:var(--night); --bg2:var(--oil);
-    --ink:#F3E7D3; --muted:#AEB5A6;
-    --accent:#D99A52; --line:rgba(106,117,104,.38);
-    --card:var(--oil);
+    /* trial palette: HEY YAAAAA / YOUR MOM / DIRT / HALF PIPE /
+       SALT FIX, with black and orange swapped from the previous
+       trial: YOUR MOM black is the base (page background),
+       HEY YAAAAA orange is the accent (headings, current-page
+       nav, underlines, hovers). SALT FIX stays as a quiet
+       secondary accent (icon fills, card borders, labels on
+       beige cards; brightened where it sits on black, since
+       SALT FIX itself is only ~2.3:1 there). Body text on the
+       black background is HALF PIPE beige; cards stay a HALF
+       PIPE gradient with YOUR MOM text. */
+    --hey:#F36509; --hey-light:#FF7A1F; --mom:#201D1C;
+    --dirt:#6C584C; --dirt-deep:#54433A; --half:#CFC3B6;
+    --half-light:#E8E0D5;
+    --salt:#015D67; --salt-bright:#5BBCC4; --salt-deep:#014E57;
+    --bg:var(--mom);
+    --ink:var(--half-light); --ink-soft:var(--half); --muted:#D8CFC2;
+    --accent:var(--hey); --accent-ink:var(--hey);
+    --line:rgba(91,188,196,.45);
+    --card-shadow:0 12px 32px rgba(0,0,0,.45);
+    --card-grad:linear-gradient(165deg,#DCD2C6 0%,var(--half) 55%,#C9BBA9 100%);
+    --card-ink:var(--mom);
+    --card-ink-soft:#3A332F;
+    --safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   *{box-sizing:border-box}
-  html{font-size:87.5%;scroll-behavior:smooth}
+  html{font-size:87.5%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Zen Kaku Gothic New",sans-serif; line-height:1.9;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
+  body[data-page="home"]{overflow:hidden}
   a{color:inherit}
   img{display:block;max-width:100%}
   .latin{font-family:"Oswald",sans-serif; letter-spacing:.18em; font-weight:500}
   h1,h2,h3{font-family:"Shippori Mincho",serif; line-height:1.4; margin:0}
+  :focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
 
-  /* chic frame ornament: fine double lines with small diamonds */
-  .ornament{height:20px;line-height:0}
-  .ornament svg{display:block;width:100%;height:20px}
+  /* ---------- page switching ---------- */
+  .js .page{display:none}
+  .js .page.active{display:block;animation:page-in .45s ease both}
+  @keyframes page-in{from{opacity:0}to{opacity:1}}
 
-  header{
-    position:sticky; top:0; z-index:20;
-    background:rgba(8,8,10,.9); backdrop-filter:blur(10px);
+  /* ---------- fixed brand (top-left, small) ---------- */
+  .brand{
+    position:fixed; top:0; left:0; z-index:30;
+    display:flex; align-items:center; gap:9px;
+    padding:16px 20px; min-height:44px;
+    text-decoration:none; font-size:1rem; letter-spacing:.14em;
+    color:var(--ink);
   }
-  .nav{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:10px;min-height:36px}
-  .brand .moon{color:var(--ochre);font-size:1.2rem}
-  .brand small{display:block;font-family:"Oswald",sans-serif;font-weight:400;font-size:.66rem;letter-spacing:.28em;color:var(--muted);line-height:1.2}
-  nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-  nav a{text-decoration:none;font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.14em;font-size:.95rem;color:var(--muted);padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px}
-  nav a:hover{color:var(--ink);background:rgba(89,21,14,.55)}
+  .brand .moon{color:var(--accent-ink);font-size:1.25rem;line-height:1}
+  .brand small{display:block;font-family:"Oswald",sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.3em;color:var(--accent-ink);line-height:1.3}
+  /* on home the brand/nav sit on the artwork: beige text with a
+     black shadow, brightened orange for the accent parts */
+  body[data-page="home"] .brand{color:var(--half-light);text-shadow:0 1px 10px rgba(32,29,28,.85),0 0 2px rgba(32,29,28,.9)}
+  body[data-page="home"] .brand .moon,body[data-page="home"] .brand small{color:var(--hey-light)}
 
-  /* hero — artwork shown whole, on the Night base */
-  .hero{background:linear-gradient(180deg,var(--night),var(--oil) 130%);color:var(--ink)}
-  .hero-inner{max-width:1180px;margin:0 auto;padding:48px 20px;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;min-height:calc(100svh - 72px)}
-  .hero-art{margin:0}
-  .hero-art img{width:min(560px,46vw,calc((100svh - 180px)*0.676));height:auto;object-fit:contain;border:1px solid rgba(106,117,104,.55);box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 6px rgba(89,21,14,.35)}
-  .hero .latin{color:var(--accent);font-size:clamp(.95rem,2.1vw,1.2rem);margin:0 0 6px}
-  .hero h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:500;letter-spacing:.14em}
-  .hero p.lead{margin:10px 0 16px;font-size:clamp(1rem,2.3vw,1.2rem);color:#D8CDB8}
+  /* ---------- fixed nav (top-right) ---------- */
+  .site-nav{
+    position:fixed; top:0; right:0; z-index:30;
+    display:flex; gap:8px; padding:14px 18px;
+  }
+  .site-nav a{
+    position:relative; display:inline-flex; align-items:center; min-height:40px;
+    padding:6px 4px; text-decoration:none;
+    font-family:"Oswald",sans-serif; font-weight:500; font-size:1rem; letter-spacing:.14em;
+    color:var(--ink);
+    transition:color .25s ease;
+  }
+  .site-nav a::after{
+    content:""; position:absolute; left:4px; right:calc(4px + .14em); bottom:6px; height:2px;
+    background:var(--hey); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .site-nav a:hover{color:var(--accent-ink)}
+  .site-nav a:hover::after,.site-nav a:focus-visible::after,.site-nav a[aria-current="page"]::after{transform:scaleX(1)}
+  .site-nav a[aria-current="page"]{color:var(--accent-ink)}
+  body[data-page="home"] .site-nav a{
+    color:var(--half-light);
+    text-shadow:0 1px 10px rgba(32,29,28,.85),0 0 2px rgba(32,29,28,.9);
+  }
+  body[data-page="home"] .site-nav a::after{background:var(--hey-light)}
+  body[data-page="home"] .site-nav a:hover,
+  body[data-page="home"] .site-nav a[aria-current="page"]{color:var(--hey-light)}
 
-  /* SNS / contact links — text only */
-  .sns{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:2px 30px}
-  .sns li{display:flex;align-items:center}
-  .sns li+li::before{content:"";width:5px;height:5px;flex:0 0 auto;margin-right:30px;background:rgba(187,121,53,.75);transform:rotate(45deg)}
-  .sns a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;font-family:"Oswald",sans-serif;font-weight:500;font-size:1rem;letter-spacing:.16em;line-height:1.35;color:var(--ink);text-decoration:none}
-  .sns a::after{content:"";position:absolute;left:2px;right:2px;bottom:7px;height:1px;background:var(--ochre);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
-  .sns a:hover,.sns a:focus-visible{color:var(--accent)}
-  .sns a:hover::after,.sns a:focus-visible::after{transform:scaleX(1)}
-  .sns a:focus-visible,footer a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .contact-sns{justify-content:center}
-  .contact-sns a{font-size:1.05rem}
-  .footer-sns{margin:12px 0 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px}
-  .footer-sns a{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.16em;text-decoration:none;color:var(--muted);padding:6px 2px}
-  .footer-sns a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--ochre)}
+  /* ---------- fixed icon rail (bottom-left, icons only, home only) ---------- */
+  .icon-rail{
+    position:fixed; left:18px; z-index:30;
+    bottom:calc(18px + var(--safe-bottom));
+    display:flex; flex-direction:column; gap:10px;
+    list-style:none; margin:0; padding:0;
+    transition:opacity .35s ease,visibility .35s ease;
+  }
+  body:not([data-page="home"]) .icon-rail{
+    opacity:0; visibility:hidden; pointer-events:none;
+  }
+  .icon-rail a{
+    display:flex; align-items:center; justify-content:center;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--salt); border:1px solid rgba(207,195,182,.8);
+    color:var(--half-light);
+    transition:color .25s ease,border-color .25s ease,background .25s ease;
+  }
+  .icon-rail a:hover,.icon-rail a:focus-visible{
+    color:var(--hey); border-color:var(--half); background:var(--mom);
+  }
+  .icon-rail svg{width:19px;height:19px}
 
-  main{max-width:1080px;margin:0 auto;padding:0 20px}
-  section{padding:72px 0 8px}
-  .sec-head{text-align:center;margin-bottom:36px}
-  .sec-head h2{font-family:"Oswald",sans-serif;font-weight:500;color:var(--accent);font-size:clamp(1.6rem,4vw,2.1rem);letter-spacing:.22em;text-indent:.22em;text-align:center}
-  .spiral{width:44px;height:22px;margin:14px auto 0;color:var(--willow)}
-  .sec-head p{color:var(--muted);margin:12px auto 0;max-width:34em;font-size:.95rem}
+  /* ---------- home: full-screen artwork ---------- */
+  .page-home{position:relative;height:100svh;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#2A2523,var(--mom))}
+  .home-art{position:absolute;inset:0;margin:0}
+  .home-art img{
+    width:100%;height:100%;object-fit:cover;
+    /* wide screens: keep the face and bow in frame */
+    object-position:50% 20%;
+  }
+  .home-shade{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 75% 36% at 100% 100%,rgba(32,29,28,.88) 0%,rgba(32,29,28,0) 72%),
+      linear-gradient(180deg,rgba(32,29,28,.58) 0%,rgba(32,29,28,0) 22%),
+      linear-gradient(0deg,rgba(32,29,28,.78) 0%,rgba(32,29,28,0) 36%),
+      linear-gradient(90deg,rgba(32,29,28,.45) 0%,rgba(32,29,28,0) 26%);
+  }
+  .home-intro{
+    position:absolute; right:28px; z-index:2; text-align:right;
+    bottom:calc(26px + var(--safe-bottom));
+    max-width:min(24em,72vw);
+    color:var(--half-light);
+    text-shadow:0 1px 10px rgba(32,29,28,.9),0 0 2px rgba(32,29,28,.95),0 0 24px rgba(32,29,28,.7);
+  }
+  .home-intro .latin{color:var(--hey-light);font-size:.92rem;margin:0 0 4px}
+  .home-intro h1{
+    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:1.35rem;letter-spacing:.22em;margin:0;
+  }
 
-  /* works — Instagram feed grid */
-  .ig-link{display:inline-flex;align-items:center;gap:9px;margin-top:18px;text-decoration:none;border:1px dashed rgba(106,117,104,.7);border-radius:999px;min-height:44px;padding:9px 20px;font-size:.92rem;background:rgba(38,27,21,.72)}
-  .ig-link svg{width:18px;height:18px;flex:0 0 auto}
-  .ig-link:hover{border-color:var(--accent);background:rgba(89,21,14,.55)}
-  .ig-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
-  .ig-grid figure{margin:0}
-  .ig-tile{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-  .ig-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
-  .ig-tile.reel img{object-position:50% 16%}
-  .ig-tile:hover img,.ig-tile:focus-visible img{transform:scale(1.04)}
-  .ig-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .ig-badge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(8,8,10,.78);color:var(--ink);font-size:.7rem;letter-spacing:.08em;line-height:1;padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
-  .ig-badge svg{width:11px;height:11px}
-  .ig-open{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(8,8,10,.88));color:var(--ink);font-size:.8rem;text-align:center;opacity:0;transition:opacity .3s ease}
-  .ig-tile:hover .ig-open,.ig-tile:focus-visible .ig-open{opacity:1}
-  .ig-grid figcaption{padding:8px 4px 0;text-align:center}
-  .ig-grid figcaption time{color:var(--muted);font-size:.74rem;white-space:nowrap;letter-spacing:.06em}
+  /* ---------- inner pages ---------- */
+  .page-inner{
+    min-height:100svh;
+    background:linear-gradient(180deg,#2B2522 0%,var(--mom) 55%,#171413 100%);
+  }
+  .page-body{max-width:1080px;margin:0 auto;padding:118px 20px 150px}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head h2{
+    font-family:"Oswald",sans-serif;font-weight:500;color:var(--accent-ink);
+    font-size:clamp(1.7rem,4vw,2.2rem);letter-spacing:.24em;text-indent:.24em;text-align:center;
+  }
+  .sec-head h2:focus{outline:none}
+  .spiral{width:44px;height:22px;margin:14px auto 0;color:var(--accent-ink)}
+  .sec-head p{color:var(--muted);margin:14px auto 0;max-width:34em;font-size:.95rem}
 
   /* about */
   .about{max-width:680px;margin:0 auto;text-align:center}
-  .about p{margin:0 0 1.2em;color:#E4D8C2}
-  .about .name{font-family:"Shippori Mincho",serif;font-size:1.5rem;letter-spacing:.2em;color:var(--ink)}
-  .about .role{font-family:"Oswald",sans-serif;font-weight:500;color:var(--accent);letter-spacing:.3em;font-size:.8rem;margin-top:2px}
-  .about .tools{color:var(--muted);font-size:.85rem;letter-spacing:.06em;margin-top:22px}
-  .about .tools strong{font-family:"Oswald",sans-serif;color:var(--ink);font-weight:500;letter-spacing:.22em}
+  .about p{margin:0 0 1.2em;color:var(--ink-soft)}
+  .about .name{font-family:"Shippori Mincho",serif;font-size:1.5rem;letter-spacing:.2em;text-indent:.2em;color:var(--ink)}
+  .about .role{font-family:"Oswald",sans-serif;font-weight:500;color:var(--accent-ink);letter-spacing:.3em;text-indent:.3em;font-size:.8rem;margin-top:2px}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0;margin:52px 0 0;list-style:none}
+  .services li{background:var(--card-grad);color:var(--card-ink);border:1px solid var(--line);border-radius:0;box-shadow:var(--card-shadow);padding:26px 24px;text-align:center}
+  .services .icon{font-size:1.7rem;color:var(--salt-deep);line-height:1}
+  .services h3{margin:12px 0 8px;font-size:1.08rem;letter-spacing:.08em;color:var(--salt-deep);font-weight:800}
+  .services p{margin:0;color:var(--card-ink-soft);font-size:.9rem;line-height:1.8}
+  .tools-block{margin-top:64px;text-align:center}
+  .tools-block h3{
+    font-family:"Oswald",sans-serif;font-weight:700;color:var(--salt-bright);
+    font-size:1.15rem;letter-spacing:.24em;text-indent:.24em;margin:0 0 18px;
+  }
+  .tools-list{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;
+    list-style:none;margin:0;padding:0;color:var(--muted);
+    font-size:.9rem;letter-spacing:.06em;
+  }
+  .tools-list li:not(:last-child)::after{content:"／";margin-left:14px;color:var(--accent-ink)}
 
-  /* services */
-  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0;margin:0;list-style:none}
-  .services li{background:linear-gradient(180deg,var(--oil),rgba(89,21,14,.38));border:1px solid var(--line);border-radius:18px;padding:26px 24px;text-align:center}
-  .services .icon{font-size:1.7rem;color:var(--ochre);line-height:1}
-  .services h3{margin:12px 0 8px;font-size:1.08rem;letter-spacing:.08em}
-  .services p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.8}
+  /* gallery — Instagram feed grid */
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+  .ig-grid figure{margin:0}
+  .ig-tile{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--card-shadow);background:var(--mom)}
+  .ig-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+  .ig-tile.reel img{object-position:50% 16%}
+  .ig-tile:hover img,.ig-tile:focus-visible img{transform:scale(1.04)}
+  .ig-badge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(32,29,28,.88);color:var(--half-light);font-size:.7rem;letter-spacing:.08em;line-height:1;padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+  .ig-badge svg{width:11px;height:11px}
+  .ig-open{position:absolute;inset:auto 0 0 0;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(32,29,28,.92));color:var(--half-light);font-size:.8rem;text-align:center;opacity:0;transition:opacity .3s ease}
+  .ig-tile:hover .ig-open,.ig-tile:focus-visible .ig-open{opacity:1}
+  .ig-grid figcaption{padding:8px 4px 0;text-align:center}
+  .ig-grid figcaption time{color:var(--muted);font-weight:500;font-size:.74rem;white-space:nowrap;letter-spacing:.06em}
 
-  /* contact */
-  .contact{text-align:center;padding-bottom:84px}
-  .contact-box{max-width:640px;margin:0 auto;border:1px dashed rgba(187,121,53,.55);border-radius:22px;padding:40px 28px;background:linear-gradient(180deg,var(--oil),rgba(89,21,14,.45))}
-  .contact-box p{color:#CFC4AE;margin:0 0 22px}
+  /* goods / contact */
+  .simple-box{
+    max-width:640px;margin:0 auto;text-align:center;
+    background:var(--card-grad);color:var(--card-ink);
+    border:1px solid var(--line);border-radius:0;
+    box-shadow:var(--card-shadow);
+    padding:44px 28px;
+  }
+  .simple-box p{color:var(--card-ink);margin:0 0 26px}
+  .goods-btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:48px;
+    padding:10px 28px;border-radius:999px;text-decoration:none;
+    border:1px solid var(--hey);background:var(--hey);color:var(--mom);
+    font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.2em;font-size:1rem;
+    transition:color .25s ease,border-color .25s ease,background .25s ease;
+  }
+  .goods-btn svg{width:18px;height:18px}
+  .goods-btn:hover{color:var(--half-light);border-color:var(--salt);background:var(--salt)}
+  /* contact card — same treatment as the about service cards */
+  .contact-box{
+    max-width:640px;margin:0 auto;text-align:center;
+    background:var(--card-grad);color:var(--card-ink);
+    border:1px solid var(--line);border-radius:0;
+    box-shadow:var(--card-shadow);
+    padding:44px 28px;
+  }
+  .contact-box>p{color:var(--card-ink);margin:0 0 30px}
+  .contact-groups{display:flex;flex-direction:column;align-items:center;gap:26px}
+  .contact-label{
+    margin:0;color:var(--salt-deep);font-weight:700;
+    font-size:.85rem;letter-spacing:.14em;text-indent:.14em;line-height:1.6;
+  }
+  .contact-link{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:4px 8px;
+    font-family:"Oswald",sans-serif;font-weight:500;
+    font-size:1.15rem;letter-spacing:.08em;line-height:1.4;
+    color:var(--card-ink);text-decoration:none;
+    overflow-wrap:anywhere;
+    transition:color .25s ease;
+  }
+  .contact-link:hover,.contact-link:focus-visible{color:var(--salt-deep)}
+  .contact-sns{display:flex;flex-direction:column;align-items:center;gap:2px}
 
-  footer{text-align:center;padding:28px 20px 36px;color:var(--muted);font-size:.82rem}
-  footer .latin{color:var(--accent);font-size:1rem}
+  footer{
+    text-align:center;color:var(--half);font-size:.82rem;
+    padding:34px 20px calc(34px + var(--safe-bottom));
+    background:#141110;border-top:1px solid rgba(91,188,196,.35);
+  }
+  body[data-page="home"] footer{display:none}
+  footer .latin{color:var(--hey);font-size:1rem;margin-bottom:4px}
 
   @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .ig-tile img,.ig-open,.sns a::after{transition:none}
+    .js .page.active{animation:none}
+    .ig-tile img,.ig-open,.site-nav a,.site-nav a::after,.icon-rail,.icon-rail a{transition:none}
   }
+
+  /* portrait screens: shift the crop so the face and bow stay in frame */
+  @media (max-aspect-ratio:3/4){
+    .home-art img{object-position:58% 50%}
+  }
+
   @media (max-width:760px){
-    .hero-inner{grid-template-columns:1fr;gap:30px;padding:28px 20px 44px;min-height:0}
-    .hero-art{order:-1}
-    .hero-art img{width:100%;height:auto;min-height:0}
+    .brand{padding:12px 14px}
+    .brand .brand-text{display:none}
+    .site-nav{padding:10px 12px;gap:4px}
+    .site-nav a{font-size:.88rem;letter-spacing:.08em;padding:6px 4px;min-height:40px}
+    .site-nav a::after{left:4px;right:calc(4px + .08em)}
+    .icon-rail{left:12px;bottom:calc(14px + var(--safe-bottom));gap:8px}
+    .icon-rail a{width:42px;height:42px}
+    .home-intro{right:16px;bottom:calc(18px + var(--safe-bottom));max-width:min(20em,68vw)}
+    .home-intro h1{font-size:1.15rem}
+    /* inner pages: symmetric padding so content sits centered
+       (no icon rail to clear away from home) */
+    .page-body{padding:96px 20px 80px}
+    .about,.services,.tools-block,.ig-grid,.simple-box,.contact-box{
+      margin-left:auto;margin-right:auto;
+    }
     .services{grid-template-columns:1fr}
     .ig-grid{grid-template-columns:repeat(3,1fr);gap:6px}
     .ig-tile{border-radius:8px}
@@ -135,215 +286,304 @@
     .ig-open{display:none}
     .ig-grid figcaption{padding:5px 2px 2px}
     .ig-grid figcaption time{font-size:.7rem}
-    section{padding-top:56px}
-    .brand small{display:none}
-    .brand{white-space:nowrap;flex-shrink:0}
-    .nav{flex-direction:column;align-items:flex-start;gap:2px;padding-bottom:6px}
-    nav{flex-wrap:nowrap;width:100%;justify-content:space-between}
-    nav a{padding:8px 4px;font-size:.92rem;white-space:nowrap}
+    .simple-box,.contact-box{padding:36px 20px}
+    .contact-link{font-size:1.02rem}
   }
 </style>
 </head>
-<body>
+<body data-page="home">
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#top"><span class="moon" aria-hidden="true">☾</span><span>きくのすけ<small>KIKUNOSUKE — ILLUSTRATOR &amp; DESIGNER</small></span></a>
-    <nav aria-label="ページ内メニュー">
-      <a href="#works">work</a>
-      <a href="#about">about</a>
-      <a href="#services">service</a>
-      <a href="#contact">contact</a>
-    </nav>
-  </div>
-  <div class="ornament" aria-hidden="true"><svg focusable="false"><defs><pattern id="orn-top" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 4H64" stroke="#BB7935" stroke-opacity=".55"/><path d="M0 16H64" stroke="#6A7568" stroke-opacity=".5"/><circle cx="10" cy="10" r="1.1" fill="#6A7568"/><circle cx="54" cy="10" r="1.1" fill="#6A7568"/><path d="M32 4.5 37.5 10 32 15.5 26.5 10Z" fill="#08080A" stroke="#BB7935"/><circle cx="32" cy="10" r="1.3" fill="#BB7935"/></pattern></defs><rect width="100%" height="20" fill="url(#orn-top)"/></svg></div>
-</header>
+<a class="brand" href="#home" aria-label="きくのすけ — homeへ">
+  <span class="moon" aria-hidden="true">☾</span>
+  <span class="brand-text">きくのすけ<small>KIKUNOSUKE</small></span>
+</a>
 
-<div class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <p class="latin">Illustrator &amp; Designer</p>
-      <h1>きくのすけ</h1>
-      <p class="lead">動物や季節をモチーフにダークで可愛いキャラクターを描いています。LINEスタンプ・着せかえや、グッズ用イラストも制作しています。</p>
-      <ul class="sns hero-sns" aria-label="SNSと連絡先">
-        <li><a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer"><span>x</span></a></li>
-        <li><a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a></li>
-        <li><a href="mailto:hagisiri7@gmail.com"><span>mail</span></a></li>
-      </ul>
-    </div>
-    <figure class="hero-art">
-      <img src="images/image-01.jpg" alt="弓を構える、馬の耳と脚を持つ少女のイラスト。赤茶とティールの衣装をまとい、右下に「2026」の文字が描かれている">
-    </figure>
-  </div>
-</div>
+<nav class="site-nav" aria-label="ページ">
+  <a href="#home" data-nav="home" aria-current="page">home</a>
+  <a href="#about" data-nav="about">about</a>
+  <a href="#gallery" data-nav="gallery">gallery</a>
+  <a href="#goods" data-nav="goods">goods</a>
+  <a href="#contact" data-nav="contact">contact</a>
+</nav>
+
+<ul class="icon-rail" aria-label="SNSと連絡先">
+  <li>
+    <a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>
+    </a>
+  </li>
+  <li>
+    <a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </li>
+  <li>
+    <a href="https://suzuri.jp/kiku_no_suke" target="_blank" rel="noopener noreferrer" aria-label="SUZURI">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg>
+    </a>
+  </li>
+  <li>
+    <a href="mailto:hagisiri7@gmail.com" aria-label="メール">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+    </a>
+  </li>
+</ul>
 
 <main>
-  <section id="works">
-    <div class="sec-head">
-      <h2>work</h2>
-      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <p>Instagramの最新投稿です。</p>
-      <a class="ig-link" href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-    </div>
-    <ul class="ig-grid">
-      <li>
-        <figure>
-          <a class="ig-tile" href="https://www.instagram.com/p/DhdHfsnn9b1/" target="_blank" rel="noopener noreferrer" aria-label="「ケモ耳の子」（複数枚投稿）をInstagramで見る">
-            <img src="images/image-02.jpg" alt="茶色い獣耳としっぽを持つ子のキャラクター設定画。狼の横顔や全身、顔のアップが並んでいる" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-12-27">2026.12.27</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile" href="https://www.instagram.com/p/DhU3KFON6iy/" target="_blank" rel="noopener noreferrer" aria-label="「クリスマスリースの女の子」をInstagramで見る">
-            <img src="images/image-03.jpg" alt="緑の髪に赤いリボンを付け、オーナメントの付いたクリスマスリースを抱える女の子のイラスト" loading="lazy">
-            
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-12-24">2026.12.24</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile reel" href="https://www.instagram.com/reel/DhU2U9TNWKm/" target="_blank" rel="noopener noreferrer" aria-label="「クリスマスリースの女の子（制作動画）」（リール）をInstagramで見る">
-            <img src="images/image-04.jpg" alt="緑の髪に赤いリボンを付け、クリスマスリースを抱える女の子のイラスト。制作リールのサムネイル" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-12-24">2026.12.24</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile" href="https://www.instagram.com/p/DgmzdWHkhs2/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（クリーム茶トラ）」（複数枚投稿）をInstagramで見る">
-            <img src="images/image-05.jpg" alt="クリーム茶トラの猫の写真と、猫耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-12-06">2026.12.06</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile" href="https://www.instagram.com/p/Dgj_g7OlFaO/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（タヌシャム）」（複数枚投稿）をInstagramで見る">
-            <img src="images/image-06.jpg" alt="シャム猫風の猫の写真と、白髪ケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-12-05">2026.12.05</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile" href="https://www.instagram.com/p/DgfP6FPE-Vz/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（ガチャシャム）」（複数枚投稿）をInstagramで見る">
-            <img src="images/image-07.jpg" alt="シャム猫風の猫の写真と、左右で色の分かれた髪のケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-12-03">2026.12.03</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile" href="https://www.instagram.com/p/DgFWwEcFLol/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（サビガチャ）」（複数枚投稿）をInstagramで見る">
-            <img src="images/image-08.jpg" alt="サビ猫の写真と、茶色いケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-11-23">2026.11.23</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile reel" href="https://www.instagram.com/reel/DgCBjRyNZRm/" target="_blank" rel="noopener noreferrer" aria-label="「いちごの女の子」（リール）をInstagramで見る">
-            <img src="images/image-09.jpg" alt="いちごの葉の飾りとピンクの髪、フリルのドレスを着た女の子のイラスト。制作リールのサムネイル" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-11-21">2026.11.21</time></figcaption>
-        </figure>
-      </li>
-      <li>
-        <figure>
-          <a class="ig-tile reel" href="https://www.instagram.com/reel/DgAWZjUt1Pj/" target="_blank" rel="noopener noreferrer" aria-label="「お裁縫の女の子」（リール）をInstagramで見る">
-            <img src="images/image-10.jpg" alt="まち針や糸のモチーフと、茶色い編み込み髪の女の子のイラスト。制作リールのサムネイル" loading="lazy">
-            <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
-            <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
-          </a>
-          <figcaption><time datetime="2026-11-21">2026.11.21</time></figcaption>
-        </figure>
-      </li>
-    </ul>
-  </section>
-
-  <section id="about">
-    <div class="sec-head">
-      <h2>about</h2>
-      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </div>
-    <div class="about">
-      <p class="name">きくのすけ</p>
-      <p class="role">ILLUSTRATOR / DESIGNER</p>
-      <p>イラストレーター兼デザイナー。動物や植物をモチーフとした少女の絵を描いています。ほんのりダークで不気味な世界観を目指しています。</p>
-      <p>これまでに、LINE着せかえやLINE・kakaoのアニメーションスタンプの制作、オリジナルキャラクターのSNS運用とグッズ展開をしてきました。</p>
-      <p class="tools"><strong>TOOLS</strong><br>CLIP STUDIO PAINT ／ Adobe Illustrator ／ Adobe Photoshop</p>
+  <!-- ================= home ================= -->
+  <section class="page page-home active" id="home" aria-label="home">
+    <figure class="home-art">
+      <img src="images/image-01.jpg" alt="弓を構える、馬の耳と脚を持つ少女のイラスト。赤茶とティールの衣装をまとい、右下に「2026」の文字が描かれている">
+    </figure>
+    <div class="home-shade" aria-hidden="true"></div>
+    <div class="home-intro">
+      <p class="latin">Illustrator &amp; Designer</p>
+      <h1>きくのすけ</h1>
     </div>
   </section>
 
-  <section id="services">
-    <div class="sec-head">
-      <h2>service</h2>
-      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </div>
-    <ul class="services">
-      <li>
-        <div class="icon" aria-hidden="true">✎</div>
-        <h3>キャラクターイラスト</h3>
-        <p>ハロウィン・クリスマス・干支などの季節ものや、猫やペットの擬人化イラスト、SNS用イラスト制作など。</p>
-      </li>
-      <li>
-        <div class="icon" aria-hidden="true">☾</div>
-        <h3>LINEスタンプ・着せかえ</h3>
-        <p>LINEアニメーションスタンプや着せかえテーマ、kakaoアニメーションスタンプの制作。</p>
-      </li>
-      <li>
-        <div class="icon" aria-hidden="true">✦</div>
-        <h3>グッズ・ロゴデザイン</h3>
-        <p>スマホケース、キーホルダー、トートバッグなどのグッズ用イラストと、Adobe Illustratorによるロゴ・キャラクターのベクター制作。</p>
-      </li>
-    </ul>
-  </section>
+  <!-- ================= about ================= -->
+  <section class="page page-inner" id="about" aria-label="about">
+    <div class="page-body">
+      <div class="sec-head">
+        <h2 tabindex="-1">about</h2>
+        <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="about">
+        <p class="name">きくのすけ</p>
+        <p class="role">ILLUSTRATOR / DESIGNER</p>
+      </div>
 
-  <section id="contact" class="contact">
-    <div class="sec-head">
-      <h2>contact</h2>
-      <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </div>
-    <div class="contact-box">
-      <p>イラストやキャラクターデザインのご依頼・ご相談は、お気軽にどうぞ。</p>
-      <ul class="sns contact-sns" aria-label="お問い合わせ先とSNS">
-        <li><a href="mailto:hagisiri7@gmail.com"><span>mail</span></a></li>
-        <li><a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer"><span>x</span></a></li>
-        <li><a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a></li>
+      <ul class="services">
+        <li>
+          <div class="icon" aria-hidden="true">✎</div>
+          <h3>キャラクターイラスト</h3>
+          <p>ケモ耳・動物モチーフの少女や、季節の花と動物のイラスト。ハロウィン・クリスマス・干支などの季節ものや、SNS用イラストにも。</p>
+        </li>
+        <li>
+          <div class="icon" aria-hidden="true">☾</div>
+          <h3>LINEスタンプ・着せかえ</h3>
+          <p>LINEアニメーションスタンプや着せかえテーマ、kakaoアニメーションスタンプの制作。うさぎや犬種など、動物モチーフも得意です。</p>
+        </li>
+        <li>
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>グッズ・ロゴデザイン</h3>
+          <p>スマホケース、キーホルダー、トートバッグなどのグッズ用イラストと、Adobe Illustratorによるロゴ・キャラクターのベクター制作。</p>
+        </li>
       </ul>
+
+      <div class="tools-block">
+        <h3>tools</h3>
+        <ul class="tools-list">
+          <li>CLIP STUDIO PAINT</li>
+          <li>Adobe Illustrator</li>
+          <li>Adobe Photoshop</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= gallery ================= -->
+  <section class="page page-inner" id="gallery" aria-label="gallery">
+    <div class="page-body">
+      <div class="sec-head">
+        <h2 tabindex="-1">gallery</h2>
+        <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <ul class="ig-grid">
+        <li>
+          <figure>
+            <a class="ig-tile" href="https://www.instagram.com/p/DhdHfsnn9b1/" target="_blank" rel="noopener noreferrer" aria-label="「ケモ耳の子」（複数枚投稿）をInstagramで見る">
+              <img src="images/image-02.jpg" alt="茶色い獣耳としっぽを持つ子のキャラクター設定画。狼の横顔や全身、顔のアップが並んでいる" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-12-27">2026.12.27</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile" href="https://www.instagram.com/p/DhU3KFON6iy/" target="_blank" rel="noopener noreferrer" aria-label="「クリスマスリースの女の子」をInstagramで見る">
+              <img src="images/image-03.jpg" alt="緑の髪に赤いリボンを付け、オーナメントの付いたクリスマスリースを抱える女の子のイラスト" loading="lazy">
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-12-24">2026.12.24</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile reel" href="https://www.instagram.com/reel/DhU2U9TNWKm/" target="_blank" rel="noopener noreferrer" aria-label="「クリスマスリースの女の子（制作動画）」（リール）をInstagramで見る">
+              <img src="images/image-04.jpg" alt="緑の髪に赤いリボンを付け、クリスマスリースを抱える女の子のイラスト。制作リールのサムネイル" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-12-24">2026.12.24</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile" href="https://www.instagram.com/p/DgmzdWHkhs2/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（クリーム茶トラ）」（複数枚投稿）をInstagramで見る">
+              <img src="images/image-05.jpg" alt="クリーム茶トラの猫の写真と、猫耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-12-06">2026.12.06</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile" href="https://www.instagram.com/p/Dgj_g7OlFaO/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（タヌシャム）」（複数枚投稿）をInstagramで見る">
+              <img src="images/image-06.jpg" alt="シャム猫風の猫の写真と、白髪ケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-12-05">2026.12.05</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile" href="https://www.instagram.com/p/DgfP6FPE-Vz/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（ガチャシャム）」（複数枚投稿）をInstagramで見る">
+              <img src="images/image-07.jpg" alt="シャム猫風の猫の写真と、左右で色の分かれた髪のケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-12-03">2026.12.03</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile" href="https://www.instagram.com/p/DgFWwEcFLol/" target="_blank" rel="noopener noreferrer" aria-label="「うちのねこ（サビガチャ）」（複数枚投稿）をInstagramで見る">
+              <img src="images/image-08.jpg" alt="サビ猫の写真と、茶色いケモ耳で擬人化した姿や猫の姿のイラストが並ぶ設定画" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4H6.5A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="badge-label">複数枚</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-11-23">2026.11.23</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile reel" href="https://www.instagram.com/reel/DgCBjRyNZRm/" target="_blank" rel="noopener noreferrer" aria-label="「いちごの女の子」（リール）をInstagramで見る">
+              <img src="images/image-09.jpg" alt="いちごの葉の飾りとピンクの髪、フリルのドレスを着た女の子のイラスト。制作リールのサムネイル" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-11-21">2026.11.21</time></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <a class="ig-tile reel" href="https://www.instagram.com/reel/DgAWZjUt1Pj/" target="_blank" rel="noopener noreferrer" aria-label="「お裁縫の女の子」（リール）をInstagramで見る">
+              <img src="images/image-10.jpg" alt="まち針や糸のモチーフと、茶色い編み込み髪の女の子のイラスト。制作リールのサムネイル" loading="lazy">
+              <span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span class="badge-label">リール</span></span>
+              <span class="ig-open" aria-hidden="true">Instagramで見る ↗</span>
+            </a>
+            <figcaption><time datetime="2026-11-21">2026.11.21</time></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= goods ================= -->
+  <section class="page page-inner" id="goods" aria-label="goods">
+    <div class="page-body">
+      <div class="sec-head">
+        <h2 tabindex="-1">goods</h2>
+        <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="simple-box">
+        <p>SUZURIでグッズを販売しています。<br>スマホケースやトートバッグなど、ぜひご覧ください。</p>
+        <a class="goods-btn" href="https://suzuri.jp/kiku_no_suke" target="_blank" rel="noopener noreferrer" aria-label="SUZURIショップを見る">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg>
+          <span>SUZURI</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= contact ================= -->
+  <section class="page page-inner" id="contact" aria-label="contact">
+    <div class="page-body">
+      <div class="sec-head">
+        <h2 tabindex="-1">contact</h2>
+        <svg class="spiral" viewBox="0 0 44 22" fill="none" aria-hidden="true"><path d="M2 11h14a6 6 0 1 1 6 6 4 4 0 1 0-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M42 11H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="contact-box">
+        <p>お仕事、ご依頼のご連絡は<br>こちらからよろしくお願い致します。</p>
+        <div class="contact-groups">
+          <div class="contact-group">
+            <p class="contact-label">有償依頼専門サイト</p>
+            <a class="contact-link" href="https://skima.jp/profile?id=512712&amp;sh=ehH34Fk" target="_blank" rel="noopener noreferrer">SKIMA</a>
+          </div>
+          <div class="contact-group">
+            <p class="contact-label">個人メールアドレス</p>
+            <a class="contact-link" href="mailto:hagisiri7@gmail.com">hagisiri7@gmail.com</a>
+          </div>
+          <div class="contact-group">
+            <p class="contact-label">各SNSのDM</p>
+            <div class="contact-sns">
+              <a class="contact-link" href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer">X</a>
+              <a class="contact-link" href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<div class="ornament" aria-hidden="true"><svg focusable="false"><defs><pattern id="orn-bottom" width="64" height="20" patternUnits="userSpaceOnUse"><path d="M0 4H64" stroke="#BB7935" stroke-opacity=".55"/><path d="M0 16H64" stroke="#6A7568" stroke-opacity=".5"/><circle cx="10" cy="10" r="1.1" fill="#6A7568"/><circle cx="54" cy="10" r="1.1" fill="#6A7568"/><path d="M32 4.5 37.5 10 32 15.5 26.5 10Z" fill="#08080A" stroke="#BB7935"/><circle cx="32" cy="10" r="1.3" fill="#BB7935"/></pattern></defs><rect width="100%" height="20" fill="url(#orn-bottom)"/></svg></div>
 <footer>
   <div class="latin">Kikunosuke</div>
-  <div class="footer-sns" role="navigation" aria-label="SNSと連絡先">
-    <a href="https://x.com/kwtk_7" target="_blank" rel="noopener noreferrer">x</a>
-    <a href="https://www.instagram.com/kwtk_7/" target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a href="mailto:hagisiri7@gmail.com">mail</a>
-  </div>
   <div>© きくのすけ — Illustrator &amp; Designer</div>
 </footer>
 
+<script>
+(function () {
+  var PAGES = ['home', 'about', 'gallery', 'goods', 'contact'];
+  var TITLES = {
+    home: 'きくのすけ | Illustrator & Designer',
+    about: 'about | きくのすけ',
+    gallery: 'gallery | きくのすけ',
+    goods: 'goods | きくのすけ',
+    contact: 'contact | きくのすけ'
+  };
 
+  function pageFromHash() {
+    var name = window.location.hash.replace('#', '');
+    return PAGES.indexOf(name) !== -1 ? name : 'home';
+  }
+
+  function showPage(name, moveFocus) {
+    PAGES.forEach(function (page) {
+      var section = document.getElementById(page);
+      if (section) section.classList.toggle('active', page === name);
+    });
+    var links = document.querySelectorAll('.site-nav a[data-nav]');
+    links.forEach(function (link) {
+      if (link.getAttribute('data-nav') === name) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    document.body.setAttribute('data-page', name);
+    document.title = TITLES[name];
+    window.scrollTo(0, 0);
+    if (moveFocus) {
+      var heading = document.querySelector('#' + name + ' h1, #' + name + ' h2');
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  window.addEventListener('hashchange', function () {
+    showPage(pageFromHash(), true);
+  });
+
+  showPage(pageFromHash(), false);
+})();
+</script>
 </body>
 </html>
